@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi revisor de ajedrez</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<nav>
+  <h1>♞ Mi revisor</h1>
+  <button data-vista="lista" class="activo">Partidas</button>
+  <button data-vista="revision">Revisión</button>
+  <button data-vista="rendimiento">Rendimiento</button>
+</nav>
+<main>
+  <p id="aviso" hidden></p>
+
+  <section id="lista">
+    <form id="formUsuario">
+      <input id="usuario" placeholder="Tu usuario de chess.com" autocomplete="off" required>
+      <button class="verde">Cargar partidas</button>
+      <button type="button" id="todas">Analizar las últimas 20</button>
+    </form>
+    <p id="estado" class="suave"></p>
+    <table><thead><tr><th>Fecha</th><th>Ritmo</th><th>Rival</th><th>Resultado</th><th>Precisión</th></tr></thead><tbody id="filas"></tbody></table>
+    <button id="mas" hidden>Ver más partidas</button>
+    <button id="antiguas" hidden>Cargar partidas más antiguas</button>
+    <p class="suave">El análisis lo hace Stockfish 19 en este dispositivo y se guarda en este navegador. Solo se muestran partidas terminadas.</p>
+  </section>
+
+  <section id="revision" hidden>
+    <div class="zona-tablero">
+      <div id="jugadorArriba" class="jugador"></div>
+      <div class="fila">
+        <div id="barra"><div id="blanco"></div><span id="valor"></span></div>
+        <div id="marco"><div id="tablero"></div><svg id="flecha" viewBox="0 0 8 8"></svg></div>
+      </div>
+      <div id="jugadorAbajo" class="jugador"></div>
+    </div>
+    <aside>
+      <h2>Revisión de la partida</h2>
+      <div id="comentario">Elige una partida en la pestaña Partidas.</div>
+      <svg id="grafica" viewBox="0 0 100 30" preserveAspectRatio="none"></svg>
+      <table id="resumen"></table>
+      <ol id="jugadas"></ol>
+      <div class="controles">
+        <button data-ir="inicio" title="Inicio">⏮</button>
+        <button data-ir="atras" title="Atrás">◀</button>
+        <button id="reproducir" title="Reproducir">▶ Ver</button>
+        <button data-ir="adelante" title="Adelante">▶</button>
+        <button data-ir="final" title="Final">⏭</button>
+        <button id="girar" title="Girar tablero">⇅</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="rendimiento" hidden>
+    <p class="suave">Hora de este dispositivo, sobre las partidas cargadas. La precisión y los errores graves solo cuentan partidas ya analizadas. Con menos de 5 partidas, el dato es poco fiable.</p>
+    <p id="mejores"></p>
+    <h2>Por día de la semana</h2><table id="porDia"></table>
+    <h2>Por hora</h2><table id="porHora"></table>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
